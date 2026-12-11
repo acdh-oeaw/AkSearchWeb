@@ -24,6 +24,7 @@ $updates = [
     'require' => [
         'guzzlehttp/guzzle' => ['7.9.2', '7.17.4'],
         'laminas/laminas-cache' => ['3.12.2', '3.14.2'],
+        'laminas/laminas-http' => ['2.20.0', '2.23.1'],
         'league/commonmark' => ['2.5.3', '2.10.9'],
         'pear/archive_tar' => ['^1.4', '^1.6'],
         'pear/http_request2' => ['2.6.0', '2.8.0'],
