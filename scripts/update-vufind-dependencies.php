@@ -22,8 +22,10 @@ if (($manifest['name'] ?? null) !== 'vufind/vufind') {
 
 $updates = [
     'require' => [
-        'guzzlehttp/guzzle' => ['7.9.2', '7.16.0'],
-        'league/commonmark' => ['2.5.3', '2.10.4'],
+        'guzzlehttp/guzzle' => ['7.9.2', '7.17.4'],
+        'laminas/laminas-cache' => ['3.12.2', '3.14.2'],
+        'league/commonmark' => ['2.5.3', '2.10.9'],
+        'pear/archive_tar' => ['^1.4', '^1.6'],
         'pear/http_request2' => ['2.6.0', '2.8.0'],
         'symfony/yaml' => ['6.4.12', '6.4.50'],
     ],
@@ -51,6 +53,31 @@ foreach ($updates as $section => $packages) {
         $manifest[$section][$package] = $targetVersion;
     }
 }
+
+// Laminas Cache 3.14 requires PHP 8.2 or newer.
+$manifest['config']['platform']['php'] = '8.2';
+
+// Use the Docker build's patched Filter 2.x package for both Composer passes.
+$manifest['require']['laminas/laminas-filter'] = '2.42.0';
+$manifest['repositories'] ??= [];
+$filterRepository = [
+    'type' => 'path',
+    'url' => '/usr/local/src/laminas-filter',
+    'canonical' => true,
+    'options' => [
+        'symlink' => false,
+        'versions' => ['laminas/laminas-filter' => '2.42.0'],
+        'reference' => 'config',
+    ],
+];
+if (($manifest['repositories'][0] ?? null) !== $filterRepository) {
+    array_unshift($manifest['repositories'], $filterRepository);
+}
+$manifest['config']['policy']['advisories']['ignore-id']['PKSA-xn7j-m1zk-v6f1'] = [
+    'on-block' => true,
+    'on-audit' => false,
+    'reason' => 'GHSA-322h-373j-vqfm is fixed in patches/laminas-filter-2.42.0-tar.patch.',
+];
 
 // Prevent Composer from installing bundled Solr or Swagger UI as a side effect
 // of dependency updates in the container build. Swagger UI is installed explicitly.

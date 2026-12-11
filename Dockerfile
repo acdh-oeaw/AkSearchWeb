@@ -28,6 +28,10 @@ RUN a2enmod rewrite &&\
     ln -s /usr/local/vufind /var/www/vufind
 # VuFind/AkSearch will include it automatically
 COPY composer.json /usr/local/vufind/composer.local.json
+COPY patches/laminas-filter-2.42.0-tar.patch /tmp/laminas-filter-2.42.0-tar.patch
+RUN git clone --depth 1 -b 2.42.0 https://github.com/laminas/laminas-filter.git /usr/local/src/laminas-filter &&\
+    test "$(git -C /usr/local/src/laminas-filter rev-parse HEAD)" = 985d27bd42daf51b415ce1ee889e0978cc1e59ed &&\
+    git -C /usr/local/src/laminas-filter apply /tmp/laminas-filter-2.42.0-tar.patch
 # After cloning of the vufind/aksearch repo in /usr/local/vufind/harvest
 COPY harvest/* /usr/local/vufind/harvest/
 ### VuFind config tuning which can be done as a www-data user

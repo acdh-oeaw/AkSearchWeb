@@ -1,0 +1,15 @@
+Backport of https://github.com/laminas/laminas-filter/commit/a43f6a8254c2b493bc0f01cf225d982e4caf368a
+Advisory GHSA-322h-373j-vqfm
+
+diff --git a/src/Compress/Tar.php b/src/Compress/Tar.php
+--- a/src/Compress/Tar.php
++++ b/src/Compress/Tar.php
+@@ -233,7 +233,7 @@
+             $target = dirname($target) . DIRECTORY_SEPARATOR;
+         }
+ 
+-        $result = $archive->extract($target);
++        $result = $archive->extract($target, false, false);
+         if ($result === false) {
+             throw new Exception\RuntimeException('Error while extracting the Tar archive');
+         }
