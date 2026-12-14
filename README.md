@@ -43,28 +43,28 @@ docker run -d -p 80:80 --name aksearch-web -e DB_HOST=db.host -e DB_PSWD=strongP
 
 If connections with Solr and MySQL/MariaDb database works fine, you should be able to open the AkSearch in your browser using the http://127.0.0.1/vufind/ URL.
 
-### Isolated VuFind 10 development stack
+### Isolated VuFind 11 development stack
 
-The development stack is in `docker-compose.dev.yaml`. It builds the PHP 8.4 web image from this worktree and mounts the companion `AkSearchExtend-vufind10`, `AkSearchAcdhTheme-vufind10`, and `AkSearchSolr-vufind10` worktrees. It has its own Compose project, Solr, MariaDB, and harvest volumes. The default public entry point is `http://localhost:8081` (Caddy and Anubis); the web container is also available directly at `http://localhost:8082`.
+The development stack is in `docker-compose.dev.yaml`. It builds the PHP 8.2 web image from this worktree and mounts the companion `AkSearchExtend`, `AkSearchAcdhTheme`, and `AkSearchSolr` worktrees. It has its own Compose project, Solr, MariaDB, and harvest volumes. The default public entry point is `http://localhost:8081/resources/` (Caddy and Anubis); the web container is also available directly at `http://localhost:8082/resources/`.
 
 From this worktree, create a private settings file and edit its credentials and Alma test key:
 
 ```sh
-cp .env.vufind10.example .env.vufind10
+cp .env.vufind11.example .env.vufind11
 ```
 
 Build the local images and check that the Web image contains the Theme and Extend sources from these worktrees, then start the services:
 
 ```sh
-./scripts/build-vufind10-local.sh
-docker compose --env-file .env.vufind10 -f docker-compose.dev.yaml up --no-build -d
+./scripts/build-vufind11-local.sh
+docker compose --env-file .env.vufind11 -f docker-compose.dev.yaml up --no-build -d
 ```
 
 The build script labels the Web image with the Theme and Extend HEAD commits and compares representative files in the image with their source worktrees. It reports uncommitted changes in either companion worktree because the commit labels alone cannot identify those changes. Rebuild after changing a worktree; Compose mounts the live sources for local iteration. Rancher deployment is a separate action.
 
-Follow startup with `docker compose --env-file .env.vufind10 -f docker-compose.dev.yaml logs -f web`. Stop the stack with `docker compose --env-file .env.vufind10 -f docker-compose.dev.yaml down`; omit `-v` to retain its isolated data. To remove this stack's databases and indexes intentionally, use `down -v`.
+Follow startup with `docker compose --env-file .env.vufind11 -f docker-compose.dev.yaml logs -f web`. Stop the stack with `docker compose --env-file .env.vufind11 -f docker-compose.dev.yaml down`; omit `-v` to retain its isolated data. To remove this stack's databases and indexes intentionally, use `down -v`.
 
-The real `.env.vufind10` is ignored by Git. Keep credentials there and use disposable credentials and API keys for local development. The example file contains only placeholders. Data volumes are scoped to the `aksearch-vufind10` Compose project, so they do not reuse the existing `main` stack's stores.
+The real `.env.vufind11` is ignored by Git. Keep credentials there and use disposable credentials and API keys for local development. The example file contains only placeholders. Data volumes are scoped to the `aksearch-vufind11` Compose project, so they do not reuse the existing `main` stack's stores.
 
 ### Environment variables
 
@@ -148,7 +148,7 @@ See the *Appendix - useful Docker commands* below for instructions on mounting h
 
 ## Solr and/or MariaDb deployment using attached docker-compose.yaml
 
-Use the tracked `.env.vufind10.prod.example` to create a private `.env.vufind10.prod` file, then replace every credential placeholder. The populated file is ignored by Git. Start the deployment with `docker compose --env-file .env.vufind10.prod -f docker-compose.yaml up -d`; stop it with the matching `down` command. The Compose project name is set to `aksearch-vufind10-prod` so its named volumes do not overlap with the VuFind 10 development stack. See [README-prod.md](README-prod.md) for deployment notes.
+Use the tracked `.env.vufind11.prod.example` to create a private `.env.vufind11.prod` file, then replace every credential placeholder. The populated file is ignored by Git. Start the deployment with `docker compose --env-file .env.vufind11.prod -f docker-compose.yaml up -d`; stop it with the matching `down` command. The Compose project name is set to `aksearch-vufind11-prod` so its named volumes do not overlap with the VuFind 11 development stack. See [README-prod.md](README-prod.md) for deployment notes.
 
 ## Importing sample data
 

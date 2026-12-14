@@ -1,0 +1,6 @@
+v11.0.4 fbe428dd801e28048aefb9542eeee64faf97d794
+module/AkSearch module-core 7edaefe249a113ca3a40411fc7500497d09e9cab
+module/AkSearchSearch module-search a97b8e3533f909100eca6e62a6a4aec435213fb3
+module/AkSearchApi module-api 9ae9e614fd9ef387f4a91c7955352433c4de8ab0
+module/AkSearchConsole module-console 78e65e144dc9cc460d1556c0589ac15405400dcd
+themes/AkSearch theme b4dc071366722c92dab01a9f68d2b6488c7e95fd

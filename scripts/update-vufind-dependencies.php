@@ -22,19 +22,16 @@ if (($manifest['name'] ?? null) !== 'vufind/vufind') {
 
 $updates = [
     'require' => [
-        'guzzlehttp/guzzle' => ['7.9.2', '7.17.4'],
-        'laminas/laminas-cache' => ['3.12.2', '3.14.2'],
-        'laminas/laminas-diactoros' => ['3.5.0', '3.9.1'],
-        'laminas/laminas-http' => ['2.20.0', '2.23.2'],
-        'league/commonmark' => ['2.5.3', '2.10.9'],
-        'pear/archive_tar' => ['^1.4', '^1.6'],
-        'pear/http_request2' => ['2.6.0', '2.8.0'],
-        'symfony/yaml' => ['6.4.12', '6.4.50'],
+        'guzzlehttp/guzzle' => ['7.10.0', '7.18.0'],
+        'laminas/laminas-cache' => ['3.13.0', '3.14.2'],
+        'laminas/laminas-diactoros' => ['3.8.0', '3.9.1'],
+        'laminas/laminas-http' => ['2.22.0', '2.23.2'],
+        'league/commonmark' => ['2.7.1', '2.10.12'],
+        'symfony/mailer' => ['7.4.12', '7.4.26'],
+        'symfony/yaml' => ['6.4.40', '6.4.51'],
     ],
     'require-dev' => [
-        'firebase/php-jwt' => ['6.10.1', '7.2.1'],
-        'phpunit/phpunit' => ['10.5.36', '10.5.66'],
-        'squizlabs/php_codesniffer' => ['3.10.3', '3.13.6'],
+        'squizlabs/php_codesniffer' => ['4.0.1', '4.0.4'],
     ],
 ];
 
@@ -54,37 +51,6 @@ foreach ($updates as $section => $packages) {
         }
         $manifest[$section][$package] = $targetVersion;
     }
-}
-
-// Laminas Cache 3.14 requires PHP 8.2 or newer.
-$manifest['config']['platform']['php'] = '8.2';
-
-// Use the Docker build's patched Filter 2.x package for both Composer passes.
-$manifest['require']['laminas/laminas-filter'] = '2.42.0';
-$manifest['repositories'] ??= [];
-$filterRepository = [
-    'type' => 'path',
-    'url' => '/usr/local/src/laminas-filter',
-    'canonical' => true,
-    'options' => [
-        'symlink' => false,
-        'versions' => ['laminas/laminas-filter' => '2.42.0'],
-        'reference' => 'config',
-    ],
-];
-if (($manifest['repositories'][0] ?? null) !== $filterRepository) {
-    array_unshift($manifest['repositories'], $filterRepository);
-}
-$manifest['config']['policy']['advisories']['ignore-id']['PKSA-xn7j-m1zk-v6f1'] = [
-    'on-block' => true,
-    'on-audit' => false,
-    'reason' => 'GHSA-322h-373j-vqfm is fixed in patches/laminas-filter-2.42.0-tar.patch.',
-];
-
-// Prevent Composer from installing bundled Solr or Swagger UI as a side effect
-// of dependency updates in the container build. Swagger UI is installed explicitly.
-foreach (['phing-install-dependencies', 'post-install-cmd', 'post-update-cmd'] as $script) {
-    unset($manifest['scripts'][$script]);
 }
 
 try {

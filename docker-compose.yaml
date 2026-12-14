@@ -1,11 +1,11 @@
-name: ${COMPOSE_PROJECT_NAME:-aksearch-vufind10-prod}
+name: ${COMPOSE_PROJECT_NAME:-aksearch-vufind11-prod}
 
 services:
   solr:
-    image: acdhch/aksearch-solr:latest
+    image: acdhch/aksearch-solr:vufind11
     volumes:
-      - solr-logs:/opt/solr/server/logs
-      - solr-data:/opt/solr/server/solr
+      - solr-logs:/var/solr/logs
+      - solr-data:/var/solr/data
       - harvest-alma:/opt/harvest/bib_alma
       - harvest-almamin:/opt/harvest/bib_almamin
       - harvest-archive-basis:/opt/harvest/archive_basis
@@ -27,7 +27,7 @@ services:
     networks: [backend]
 
   web:
-    image: acdhch/aksearch-web:main
+    image: acdhch/aksearch-web:vufind11
     environment:
       DB_HOST: mariadb
       DB_USER: ${DB_USER:-vufind}

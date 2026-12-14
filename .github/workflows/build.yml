@@ -1,7 +1,7 @@
 name: build and publish docker image
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, vufind11]
   workflow_dispatch: ~
 
 env:
@@ -23,20 +23,31 @@ jobs:
       run: |
         docker build --pull -t $IMAGE:$TAG --label "buildUrl=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" .
     - name: verify PHP version
-      if: github.ref_name == 'dev' || github.ref_name == 'main'
       run: |
-        docker run --rm --entrypoint php $IMAGE:$TAG -r 'echo PHP_VERSION, PHP_EOL; if (PHP_VERSION_ID !== 80513) { exit(1); }'
-    - name: report installed dependencies
+        docker run --rm --entrypoint php $IMAGE:$TAG -r 'echo PHP_VERSION, PHP_EOL; if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 2) { exit(1); }'
+    - name: verify VuFind 11 component pins and Composer platform
+      if: github.ref_name == 'vufind11'
+      run: |
+        docker run --rm -i --user www-data --entrypoint sh "$IMAGE:$TAG" -ec '
+          read -r tag revision
+          test "$(git rev-parse HEAD)" = "$revision"
+          while read -r path repository revision; do
+            test "$(git -C "$path" rev-parse HEAD)" = "$revision"
+          done
+        ' < scripts/aksearch-sources.txt
+        docker run --rm --entrypoint composer "$IMAGE:$TAG" check-platform-reqs --no-dev
       run: |
         docker run --rm --entrypoint php $IMAGE:$TAG -r '$lock = json_decode(file_get_contents("/usr/local/vufind/composer.lock"), true); foreach (["acdh-oeaw/ak-search-acdh-theme", "acdh-oeaw/aksearch-ext"] as $name) { foreach ($lock["packages"] as $package) { if ($package["name"] === $name) { echo $name, " ", $package["source"]["reference"], PHP_EOL; continue 2; } } exit(1); }'
     - name: lint installed PHP
       run: |
         docker run --rm --entrypoint sh $IMAGE:$TAG -c 'find /usr/local/vufind/vendor/acdh-oeaw/aksearch-ext/src /usr/local/vufind/themes/AcdhchTheme/templates -type f \( -name "*.php" -o -name "*.phtml" \) -print0 | xargs -0 -n1 php -l'
     - uses: docker/login-action@v3
+      if: github.ref_name != 'vufind11'
       with:
         username: zozlak
         password: ${{ secrets.DOCKERHUBTOKEN }}
     - name: docker push
+      if: github.ref_name != 'vufind11'
       run: |
         docker push $IMAGE:$TAG
 
@@ -48,6 +59,7 @@ jobs:
             docker push $IMAGE:latest
         fi
     - name: redeploy
+      if: github.ref_name != 'vufind11'
       run: |
         NMSP=oeaw-resources-dev
         # yes, fv10 is a typo but recreating a namespace in rancher is too much work to fix it
