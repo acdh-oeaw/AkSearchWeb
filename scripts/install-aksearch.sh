@@ -13,3 +13,7 @@ destination=$1
         git -C "$destination/$path" checkout --detach "$revision"
     done
 } < "$2"
+
+# The Solr title field is analyzed. Use the same sortable field as title searches.
+sed -i 's/hierarchy_sequence ASC,title ASC/hierarchy_sequence ASC,title_sort ASC/' \
+    "$destination/module/VuFind/src/VuFind/RecordTab/ComponentParts.php"

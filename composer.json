@@ -159,8 +159,8 @@
         "webfontkit/open-sans": "^1.0",
         "webmozart/glob": "^4.7",
         "yajra/laravel-pdo-via-oci8": "3.7.2",
-        "acdh-oeaw/ak-search-acdh-theme": "v3.4.13",
-        "acdh-oeaw/aksearch-ext": "2.7.12"
+        "acdh-oeaw/ak-search-acdh-theme": "v3.4.14",
+        "acdh-oeaw/aksearch-ext": "2.7.13"
     },
     "require-dev": {
         "behat/mink": "1.12.0",

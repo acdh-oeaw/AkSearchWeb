@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "75266d00c29dd7abb31c09e2cf73b74c",
+    "content-hash": "bd54325e8024b2c832c6ca2cbf86898f",
     "packages": [
         {
             "name": "acdh-oeaw/ak-search-acdh-theme",
-            "version": "v3.4.13",
+            "version": "v3.4.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/acdh-oeaw/AkSearchAcdhTheme.git",
-                "reference": "1db1c79785041b3fd950582d1f56f78af5190b39"
+                "reference": "c2b3faa79f598ffcbfa52891885dfaff832cdcad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/acdh-oeaw/AkSearchAcdhTheme/zipball/1db1c79785041b3fd950582d1f56f78af5190b39",
-                "reference": "1db1c79785041b3fd950582d1f56f78af5190b39",
+                "url": "https://api.github.com/repos/acdh-oeaw/AkSearchAcdhTheme/zipball/c2b3faa79f598ffcbfa52891885dfaff832cdcad",
+                "reference": "c2b3faa79f598ffcbfa52891885dfaff832cdcad",
                 "shasum": ""
             },
             "require": {
@@ -45,23 +45,23 @@
             "homepage": "https://github.com/acdh-oeaw/AkSearchAcdhThemeB5",
             "support": {
                 "issues": "https://github.com/acdh-oeaw/AkSearchAcdhTheme/issues",
-                "source": "https://github.com/acdh-oeaw/AkSearchAcdhTheme/tree/v3.4.13"
+                "source": "https://github.com/acdh-oeaw/AkSearchAcdhTheme/tree/v3.4.14"
             },
-            "time": "2026-12-14T12:33:45+00:00",
-            "published-time": "2026-12-14T13:51:47+00:00"
+            "time": "2026-12-14T23:28:22+00:00",
+            "published-time": "2026-12-14T23:28:51+00:00"
         },
         {
             "name": "acdh-oeaw/aksearch-ext",
-            "version": "2.7.12",
+            "version": "2.7.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/acdh-oeaw/AkSearchExtend.git",
-                "reference": "a6ea9e7d72cb5d62f44777104ed96b062b79fb29"
+                "reference": "38cb38570843ade8313bf6438d1d7f87794d87a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/acdh-oeaw/AkSearchExtend/zipball/a6ea9e7d72cb5d62f44777104ed96b062b79fb29",
-                "reference": "a6ea9e7d72cb5d62f44777104ed96b062b79fb29",
+                "url": "https://api.github.com/repos/acdh-oeaw/AkSearchExtend/zipball/38cb38570843ade8313bf6438d1d7f87794d87a9",
+                "reference": "38cb38570843ade8313bf6438d1d7f87794d87a9",
                 "shasum": ""
             },
             "require": {
@@ -93,10 +93,10 @@
             "homepage": "https://github.com/acdh-oeaw/AkSearchExtend",
             "support": {
                 "issues": "https://github.com/acdh-oeaw/AkSearchExtend/issues",
-                "source": "https://github.com/acdh-oeaw/AkSearchExtend/tree/2.7.12"
+                "source": "https://github.com/acdh-oeaw/AkSearchExtend/tree/2.7.13"
             },
-            "time": "2026-10-28T15:49:40+00:00",
-            "published-time": "2026-10-28T15:49:51+00:00"
+            "time": "2026-12-14T23:28:22+00:00",
+            "published-time": "2026-12-14T23:28:54+00:00"
         },
         {
             "name": "ahand/mobileesp",
