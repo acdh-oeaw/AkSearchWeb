@@ -1,4 +1,3 @@
 /vendor
-/composer.lock
 /.env.vufind11
 /.env.vufind11.prod

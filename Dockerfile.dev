@@ -10,26 +10,22 @@ RUN apt-get update &&\
     install-php-extensions gd intl ldap mysqli pdo_mysql soap xml xsl zip @composer-2 &&\
     cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY start.sh /var/www/start.sh
-COPY scripts/install-aksearch.sh scripts/aksearch-sources.txt scripts/update-vufind-dependencies.php /tmp/
+COPY scripts/install-aksearch.sh scripts/aksearch-sources.txt /tmp/
 COPY scripts/configure-vufind-database.php /tmp/configure-vufind-database.php
 RUN a2enmod rewrite &&\
     a2enmod remoteip &&\
     sh /tmp/install-aksearch.sh /usr/local/vufind /tmp/aksearch-sources.txt &&\
-    php /tmp/update-vufind-dependencies.php /usr/local/vufind/composer.json &&\
     ### Apache \
     chown -R www-data:www-data /var/www /usr/local/vufind &&\
     ln -s /var/www/local/config/vufind/httpd-vufind.conf /etc/apache2/conf-enabled/vufind.conf &&\
     ln -s /usr/local/vufind /var/www/vufind
-# VuFind/AkSearch will include it automatically
-COPY composer.json /usr/local/vufind/composer.local.json
+COPY composer.json composer.lock /usr/local/vufind/
 # After cloning of the vufind/aksearch repo in /usr/local/vufind/harvest
 COPY harvest/* /usr/local/vufind/harvest/
 ### VuFind config tuning which can be done as a www-data user
 USER www-data
 RUN cd /usr/local/vufind &&\
-    composer update --no-scripts -o &&\
-    # second time for the wikimedia/composer-merge-plugin to work (wasn't installed a line before) \
-    composer update --no-scripts -o &&\
+    composer install --no-interaction --no-scripts -o &&\
     # setup swaggerui \
     vendor/bin/phing installswaggerui &&\
     mkdir /var/www/cache

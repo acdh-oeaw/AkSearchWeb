@@ -117,6 +117,12 @@ Same goes for other images (in our case `acdhch/aksearch-solr` for the Solr back
 
 If you are using `docker compose`, you can run `docker compose pull` to update all of them at once.
 
+## Updating PHP dependencies
+
+Both Docker builds use the root `composer.json` and `composer.lock`. For a package update, edit its constraint and run `composer update vendor/package --no-scripts --no-install` with the PHP extensions used by the image. Commit both files together.
+
+The manifest includes VuFind 11.0.4 requirements and autoload mappings. When changing the VuFind revision in `scripts/aksearch-sources.txt`, review the upstream `composer.json` diff and apply relevant changes here. Keep the AkSearch packages and namespaces, review local version pins, and leave the merge plugin and automatic installation scripts disabled. Regenerate the lockfile with `composer update --no-scripts --no-install` and test both builds.
+
 ## Extending
 
 * Modify VuFind/AkSearch **configuration files** by adding adjusted versions to the `local` directory of this repo.
